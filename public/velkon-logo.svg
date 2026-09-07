@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="88" viewBox="0 0 240 88" role="img" aria-labelledby="title desc">
+  <title id="title">Velkon</title>
+  <desc id="desc">Velkon wordmark with a green accent bar</desc>
+  <rect width="240" height="88" fill="none"/>
+  <rect y="4" width="108" height="6" fill="#1AA05A"/>
+  <text x="0" y="70" fill="#111827" font-family="Inter, Arial, Helvetica, sans-serif" font-size="48" font-weight="800" letter-spacing="-2" textLength="166" lengthAdjust="spacingAndGlyphs">Velkon</text>
+</svg>

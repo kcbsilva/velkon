@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore, ReactNode } from "react";
 
 export type Lang = "pt" | "en";
 
@@ -10,42 +10,77 @@ const translations = {
       internet: "Internet",
       infra: "Infraestrutura",
       contact: "Contato",
+      cta: "Assinar",
+      openMenu: "Abrir menu",
+      closeMenu: "Fechar menu",
+      switchEnglish: "Mudar idioma para inglês",
+      switchPortuguese: "Mudar idioma para português",
     },
     hero: {
-      badge: "Conectividade & Infraestrutura",
-      title: "Rede que você pode confiar.",
-      sub: "Internet fibra em Oiapoque, Amapá. Projetamos, implantamos e operamos redes FTTH — da casa à infraestrutura.",
-      ctaInternet: "Planos de Internet",
+      badge: "Oiapoque, Amapá",
+      title: "Internet fibra em Oiapoque.",
+      sub: "50 Mbps por R$ 150/mês. 100 Mbps por R$ 200/mês. Sem franquia.",
+      ctaInternet: "Ver planos",
       ctaInfra: "Infraestrutura",
     },
+    home: {
+      proofs: ["Fibra FTTH", "Sem franquia", "Suporte 7 dias"],
+      networkKicker: "Rede Velkon",
+      networkStatus: "Fibra ativa",
+      networkCaption: "Fibra até sua casa ou empresa, com operação local.",
+      networkItems: ["FTTH", "GPON / XGS", "Sem franquia"],
+      statsLabel: "Destaques da Velkon",
+      stats: [
+        { value: "13+", label: "anos de experiência em fibra" },
+        { value: "FTTH", label: "fibra até o seu endereço" },
+        { value: "7 dias", label: "suporte disponível" },
+        { value: "2 planos", label: "sem limite de franquia" },
+      ],
+      plansEyebrow: "Planos de internet",
+      plansTitle: "Escolha a velocidade. O resto é simples.",
+      plansSub: "Fibra direta para sua casa ou empresa, preços claros e nenhuma franquia de dados.",
+      planCta: "Quero este plano",
+      planNote: "Consulte a disponibilidade no seu endereço. A cobertura é confirmada antes da contratação.",
+      coverageEyebrow: "Cobertura local",
+      coverageTitle: "Oiapoque, Amapá",
+      coverageSub: "Atendimento residencial e empresarial em Oiapoque. Fale com a equipe para confirmar a cobertura no seu endereço.",
+      coverageCta: "Consultar cobertura",
+      infraEyebrow: "Para operadoras e ISPs",
+      infraTitle: "Uma equipe de campo para a sua rede.",
+      infraSub: "Projeto, implantação, certificação e manutenção FTTH para quem precisa ampliar a operação com experiência técnica.",
+      infraCta: "Conhecer infraestrutura",
+      trustEyebrow: "Experiência que aparece no trabalho",
+      trustTitle: "Rede feita por quem entende de rede.",
+      finalEyebrow: "Pronto para conectar?",
+    },
     pillars: {
-      title: "Duas frentes. Uma empresa.",
+      title: "Internet em casa. Redes no campo.",
       internet: {
         title: "Internet",
-        desc: "Conexões FTTH de alta velocidade para residências e empresas. Sem franquia, sem burocracia.",
+        desc: "Fibra FTTH em Oiapoque para residências e empresas. Sem franquia, sem burocracia.",
       },
       infra: {
         title: "Infraestrutura",
-        desc: "Subcontratação especializada em redes FTTH: projeto, implantação, fusão, OTDR e manutenção.",
+        desc: "Subcontratação em redes FTTH: projeto, implantação, fusão, OTDR e manutenção.",
       },
     },
     why: {
       title: "Por que a Velkon?",
       items: [
-        { title: "13+ anos de experiência", desc: "Operações de fibra óptica em múltiplos estados e mercados internacionais." },
+        { title: "Oiapoque, Amapá", desc: "Internet residencial na cidade. Expandimos a cobertura com o tempo." },
+        { title: "13+ anos de fibra", desc: "Equipe que projeta, implanta e opera. Experiência de campo, não de escritório." },
         { title: "Tecnologia FTTH", desc: "Infraestrutura ativa com OLT GPON/XGS-PON de última geração." },
-        { title: "Oiapoque, Amapá", desc: "Internet residencial em Oiapoque. Expandimos a cobertura com o tempo." },
         { title: "Atendimento direto", desc: "Sem call center. Fale diretamente com quem resolve." },
       ],
     },
     cta: {
-      title: "Pronto para conectar?",
-      sub: "Seja para contratar internet ou terceirizar uma implantação de rede — estamos prontos.",
-      btn: "Fale Conosco",
+      title: "Assine em Oiapoque.",
+      sub: "Dois planos de fibra, sem franquia. Implantação de rede continua no mesmo time.",
+      btn: "Quero assinar",
     },
     internet: {
-      hero: "Internet de Alta Velocidade",
-      sub: "Fibra óptica direta até sua casa ou empresa. Sem limites de franquia.",
+      hero: "Internet fibra em Oiapoque",
+      sub: "50 e 100 Mbps até a sua casa ou empresa. Sem limites de franquia.",
       plans: "Nossos Planos",
       planList: [
         { name: "Velkon 50", speed: "50 Mbps", price: "R$ 150/mês", tag: "Residencial", featured: false, features: ["Fibra óptica FTTH", "Sem franquia", "Suporte 7 dias"] },
@@ -79,7 +114,8 @@ const translations = {
       form: {
         name: "Nome completo",
         email: "E-mail",
-        phone: "Telefone / WhatsApp",
+        phone: "Telefone",
+        phonePh: "(96) 00000-0000",
         type: "Tipo de solicitação",
         typeOpts: ["Internet residencial", "Internet empresarial", "Infraestrutura / subcontratação", "Parceria comercial", "Outro"],
         message: "Mensagem",
@@ -87,12 +123,13 @@ const translations = {
         btn: "Enviar Mensagem",
         sending: "Enviando…",
         sent: "Mensagem enviada para info@velkon.net. Retornaremos em breve.",
+        activate: "Quase lá: abra o e-mail em info@velkon.net, clique em Activate Form e envie de novo. Só precisa fazer isso uma vez.",
         error: "Não foi possível enviar. Tente de novo ou escreva para info@velkon.net.",
+        privacy: "Usamos seus dados só para responder este contato. Não vendemos nem compartilhamos com terceiros.",
       },
     },
     footer: {
       tagline: "Infraestrutura · Conectividade",
-      rights: "Todos os direitos reservados.",
     },
   },
   en: {
@@ -101,42 +138,77 @@ const translations = {
       internet: "Internet",
       infra: "Infrastructure",
       contact: "Contact",
+      cta: "Sign up",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      switchEnglish: "Switch language to English",
+      switchPortuguese: "Switch language to Portuguese",
     },
     hero: {
-      badge: "Connectivity & Infrastructure",
-      title: "Network you can trust.",
-      sub: "Fiber internet in Oiapoque, Amapá. We design, deploy, and operate FTTH networks — from the home to the infrastructure.",
-      ctaInternet: "Internet Plans",
+      badge: "Oiapoque, Amapá",
+      title: "Fiber internet in Oiapoque.",
+      sub: "50 Mbps for R$ 150/month. 100 Mbps for R$ 200/month. No data cap.",
+      ctaInternet: "See plans",
       ctaInfra: "Infrastructure",
     },
+    home: {
+      proofs: ["FTTH fiber", "No data cap", "7-day support"],
+      networkKicker: "Velkon network",
+      networkStatus: "Fiber active",
+      networkCaption: "Fiber to your home or business, operated locally.",
+      networkItems: ["FTTH", "GPON / XGS", "No data cap"],
+      statsLabel: "Velkon highlights",
+      stats: [
+        { value: "13+", label: "years of fiber experience" },
+        { value: "FTTH", label: "fiber to your address" },
+        { value: "7 days", label: "support available" },
+        { value: "2 plans", label: "with no data cap" },
+      ],
+      plansEyebrow: "Internet plans",
+      plansTitle: "Choose your speed. The rest is simple.",
+      plansSub: "Direct fiber to your home or business, clear pricing and no data caps.",
+      planCta: "Choose this plan",
+      planNote: "Ask about availability at your address. Coverage is confirmed before sign-up.",
+      coverageEyebrow: "Local coverage",
+      coverageTitle: "Oiapoque, Amapá",
+      coverageSub: "Residential and business service in Oiapoque. Talk to the team to confirm coverage at your address.",
+      coverageCta: "Check coverage",
+      infraEyebrow: "For operators and ISPs",
+      infraTitle: "A field crew for your network.",
+      infraSub: "FTTH design, deployment, certification and maintenance for teams expanding their operations with technical expertise.",
+      infraCta: "Explore infrastructure",
+      trustEyebrow: "Experience you can see in the work",
+      trustTitle: "Networks built by people who know networks.",
+      finalEyebrow: "Ready to connect?",
+    },
     pillars: {
-      title: "Two divisions. One company.",
+      title: "Internet at home. Networks in the field.",
       internet: {
         title: "Internet",
-        desc: "High-speed FTTH connections for homes and businesses. No data caps, no hassle.",
+        desc: "FTTH fiber in Oiapoque for homes and businesses. No data caps, no hassle.",
       },
       infra: {
         title: "Infrastructure",
-        desc: "Specialized FTTH network subcontracting: design, deployment, splicing, OTDR and maintenance.",
+        desc: "FTTH subcontracting: design, deployment, splicing, OTDR and maintenance.",
       },
     },
     why: {
       title: "Why Velkon?",
       items: [
-        { title: "13+ years of experience", desc: "Fiber optic operations across multiple states and international markets." },
-        { title: "FTTH Technology", desc: "Active infrastructure with state-of-the-art GPON/XGS-PON OLT platforms." },
-        { title: "Oiapoque, Amapá", desc: "Residential internet in Oiapoque. Coverage expands over time." },
-        { title: "Direct support", desc: "No call center. Talk directly to whoever solves your problem." },
+        { title: "Oiapoque, Amapá", desc: "Residential internet in town. Coverage expands over time." },
+        { title: "13+ years in fiber", desc: "A crew that designs, deploys, and operates. Field experience, not an office script." },
+        { title: "FTTH technology", desc: "Active infrastructure with current-generation GPON/XGS-PON OLT platforms." },
+        { title: "Direct support", desc: "No call center. Talk directly to whoever solves it." },
       ],
     },
     cta: {
-      title: "Ready to connect?",
-      sub: "Whether you need internet service or want to outsource a network deployment — we're ready.",
-      btn: "Get in Touch",
+      title: "Sign up in Oiapoque.",
+      sub: "Two fiber plans, no data cap. Network deployment stays with the same team.",
+      btn: "I want to sign up",
     },
     internet: {
-      hero: "High-Speed Internet",
-      sub: "Fiber optic directly to your home or business. No data caps.",
+      hero: "Fiber internet in Oiapoque",
+      sub: "50 and 100 Mbps to your home or business. No data caps.",
       plans: "Our Plans",
       planList: [
         { name: "Velkon 50", speed: "50 Mbps", price: "R$ 150/mo", tag: "Residential", featured: false, features: ["FTTH fiber optic", "No data cap", "7-day support"] },
@@ -170,7 +242,8 @@ const translations = {
       form: {
         name: "Full name",
         email: "Email",
-        phone: "Phone / WhatsApp",
+        phone: "Phone",
+        phonePh: "(96) 00000-0000",
         type: "Request type",
         typeOpts: ["Residential internet", "Business internet", "Infrastructure / subcontracting", "Business partnership", "Other"],
         message: "Message",
@@ -178,12 +251,13 @@ const translations = {
         btn: "Send Message",
         sending: "Sending…",
         sent: "Message sent to info@velkon.net. We'll get back to you shortly.",
+        activate: "Almost there: open the email at info@velkon.net, click Activate Form, then send again. You only need to do this once.",
         error: "Could not send. Try again or email info@velkon.net.",
+        privacy: "We use your details only to answer this message. We do not sell or share them.",
       },
     },
     footer: {
       tagline: "Infrastructure · Connectivity",
-      rights: "All rights reserved.",
     },
   },
 };
@@ -195,10 +269,72 @@ const LangContext = createContext<{ lang: Lang; t: Translations; setLang: (l: La
   setLang: () => {},
 });
 
+const LANGUAGE_STORAGE_KEY = "velkon-lang:v1";
+const LEGACY_LANGUAGE_STORAGE_KEY = "velkon-lang";
+let inMemoryLanguage: Lang | null = null;
+const languageListeners = new Set<() => void>();
+
+function getStoredLanguage(): Lang {
+  if (inMemoryLanguage) return inMemoryLanguage;
+
+  try {
+    const saved =
+      window.localStorage.getItem(LANGUAGE_STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_LANGUAGE_STORAGE_KEY);
+    return saved === "en" || saved === "pt" ? saved : "pt";
+  } catch {
+    return "pt";
+  }
+}
+
+function subscribeToLanguageChange(callback: () => void) {
+  const handleStorageChange = (event: StorageEvent) => {
+    if (
+      event.key !== LANGUAGE_STORAGE_KEY &&
+      event.key !== LEGACY_LANGUAGE_STORAGE_KEY
+    ) {
+      return;
+    }
+    inMemoryLanguage = null;
+    callback();
+  };
+
+  languageListeners.add(callback);
+  window.addEventListener("storage", handleStorageChange);
+
+  return () => {
+    languageListeners.delete(callback);
+    window.removeEventListener("storage", handleStorageChange);
+  };
+}
+
+function setStoredLanguage(lang: Lang) {
+  inMemoryLanguage = lang;
+  try {
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch {
+    // Language switching still works for the current page when storage is unavailable.
+  }
+  languageListeners.forEach((listener) => listener());
+}
+
+function getServerLanguage(): Lang {
+  return "pt";
+}
+
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("pt");
+  const lang = useSyncExternalStore(
+    subscribeToLanguageChange,
+    getStoredLanguage,
+    getServerLanguage,
+  );
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   return (
-    <LangContext.Provider value={{ lang, t: translations[lang], setLang }}>
+    <LangContext.Provider value={{ lang, t: translations[lang], setLang: setStoredLanguage }}>
       {children}
     </LangContext.Provider>
   );

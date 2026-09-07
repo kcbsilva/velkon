@@ -21,7 +21,7 @@ export default function Infraestrutura() {
       <section className="bg-gray-950 text-white py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="w-10 h-1 rounded-full bg-[#1AA05A] mb-6" />
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight mb-4">{p.hero}</h1>
+          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.05] mb-4">{p.hero}</h1>
           <p className="text-gray-400 text-lg max-w-xl">{p.sub}</p>
         </div>
       </section>
@@ -35,7 +35,7 @@ export default function Infraestrutura() {
               <div className="w-9 h-9 bg-[#1AA05A]/10 rounded-lg flex items-center justify-center mb-4">
                 {icons[i]}
               </div>
-              <h3 className="font-bold text-gray-900 mb-2 text-sm">{s.title}</h3>
+              <h3 className="font-bold text-gray-900 mb-2 text-base">{s.title}</h3>
               <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
             </div>
           ))}

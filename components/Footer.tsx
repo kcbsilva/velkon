@@ -12,8 +12,8 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between gap-8">
           {/* Brand */}
           <div>
-            <div className="flex flex-col leading-none mb-3">
-              <span className="block w-9 h-1 rounded-full bg-[#1AA05A] mb-1.5" />
+            <div className="mb-3 flex flex-col leading-none">
+              <span className="mb-1.5 block h-1 w-9 rounded-full bg-[#1AA05A]" />
               <span className="text-xl font-extrabold tracking-tight text-white">Velkon</span>
             </div>
             <p className="text-xs tracking-widest text-gray-500 uppercase">{t.footer.tagline}</p>
@@ -23,10 +23,10 @@ export default function Footer() {
           <div className="flex gap-12">
             <div className="flex flex-col gap-2">
               <span className="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-1">Links</span>
-              <Link href="/" className="text-sm hover:text-white transition-colors">{t.nav.home}</Link>
-              <Link href="/internet" className="text-sm hover:text-white transition-colors">{t.nav.internet}</Link>
-              <Link href="/infraestrutura" className="text-sm hover:text-white transition-colors">{t.nav.infra}</Link>
-              <Link href="/contato" className="text-sm hover:text-white transition-colors">{t.nav.contact}</Link>
+              <Link href="/" className="text-sm min-h-11 inline-flex items-center hover:text-white transition-colors">{t.nav.home}</Link>
+              <Link href="/internet" className="text-sm min-h-11 inline-flex items-center hover:text-white transition-colors">{t.nav.internet}</Link>
+              <Link href="/infraestrutura" className="text-sm min-h-11 inline-flex items-center hover:text-white transition-colors">{t.nav.infra}</Link>
+              <Link href="/contato" className="text-sm min-h-11 inline-flex items-center hover:text-white transition-colors">{t.nav.contact}</Link>
             </div>
             <div className="flex flex-col gap-2">
               <span className="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-1">Contato</span>
@@ -38,7 +38,7 @@ export default function Footer() {
         </div>
 
         <div suppressHydrationWarning className="border-t border-gray-800 mt-10 pt-6 text-xs text-gray-600">
-          © {year} Velkon. {t.footer.rights}
+          Velkon - {year}
         </div>
       </div>
     </footer>

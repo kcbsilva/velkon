@@ -1,24 +1,51 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "@/lib/i18n";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const title = "Velkon - Network Solutions";
+const description =
+  "Internet fibra em Oiapoque, Amapá. 50 Mbps por R$ 150/mês e 100 Mbps por R$ 200/mês, sem franquia. Implantação e manutenção de redes FTTH.";
+
 export const metadata: Metadata = {
-  title: "Velkon — Infraestrutura · Conectividade",
-  description: "Velkon projeta, implanta e opera redes FTTH de alto desempenho. Internet residencial e empresarial e subcontratação de infraestrutura de telecomunicações.",
-  keywords: ["fibra óptica", "FTTH", "internet", "infraestrutura", "subcontratação", "telecom", "Brasil"],
+  metadataBase: new URL("https://velkon.net"),
+  title: {
+    default: title,
+    template: "%s - Velkon",
+  },
+  description,
+  keywords: [
+    "internet fibra Oiapoque",
+    "FTTH Amapá",
+    "provedor Oiapoque",
+    "fibra óptica",
+    "Velkon",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Velkon",
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-      </head>
-      <body suppressHydrationWarning className="bg-white text-gray-900 min-h-screen flex flex-col" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <html lang="pt" className={inter.className}>
+      <body suppressHydrationWarning className="bg-white text-gray-900 min-h-screen flex flex-col">
         <LangProvider>
           <Navbar />
           <main className="flex-1 pt-16">{children}</main>
