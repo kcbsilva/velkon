@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Internet fibra em Oiapoque",
   description:
-    "Planos Velkon em Oiapoque: 50 Mbps por R$ 150/mês e 100 Mbps por R$ 200/mês. Fibra até a casa, sem franquia.",
+    "Planos Velkon em Oiapoque: 50, 100 e 200 Mbps para casa e empresa. Fibra até o endereço, sem franquia.",
 };
 
 export default function InternetLayout({ children }: { children: React.ReactNode }) {

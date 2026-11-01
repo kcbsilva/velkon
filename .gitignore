@@ -24,6 +24,8 @@
 .DS_Store
 ._*
 *.pem
+*.xlsx
+*.xls
 
 # debug
 npm-debug.log*
